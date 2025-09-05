@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation';
 import { authAPI } from '../../../lib/auth';
 
 export default function RegisterPage() {
+  //estas lineas usan el hook de useState de react.
+  //useEstate permite crear estados locales dentro de un componente funcional.
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -27,7 +29,6 @@ export default function RegisterPage() {
       setLoading(false);
     }
   };
-
   const testConnection = async () => {
     setConnectionStatus('Probando conexión...');
     try {

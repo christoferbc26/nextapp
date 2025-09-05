@@ -1,15 +1,19 @@
-'use client';
 
+//importaciones y declaracion del componente
+'use client'; //indica que el archivo se ejecuta en el cliente y no en el servidor
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { authAPI } from '../../../lib/auth';
 
-export default function LoginPage() {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const router = useRouter();
+//definicion del componente
+export default function LoginPage() {//define el componenete principal de la pagina login 
+
+  //estados locales para manejar el formulario de inicio de sesion
+  const [username, setUsername] = useState('');//guarda el nombre del usuario, y actualiza el estado en username
+  const [password, setPassword] = useState('');//guarda la contraseña y actualiza la contraseña
+  const [error, setError] = useState(null);//guarda mensajes de error si ocurre alguno, y actuliza el error
+  const [loading, setLoading] = useState(false);//indica si la peticion de login esta en proceso y la actualiza
+  const router = useRouter();//permite redireccionar a otras paginas
 
   const handleLogin = async (e) => {
     e.preventDefault();

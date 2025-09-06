@@ -39,7 +39,7 @@ export default function RegisterPage() {
         password: 'test123'
       };
       
-      const response = await fetch('http://localhost:8000/auth/register', {
+      const response = await fetch('https://nextapi-iota.vercel.app/auth/register', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -62,7 +62,7 @@ export default function RegisterPage() {
       }
     } catch (err) {
       console.error('Error de conexión:', err);
-      setConnectionStatus('❌ No se puede conectar al servidor en http://localhost:8000');
+      setConnectionStatus('❌ No se puede conectar al servidor en https://nextapi-iota.vercel.app/');
     }
   };
 
